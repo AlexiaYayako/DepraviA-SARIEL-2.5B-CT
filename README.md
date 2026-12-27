@@ -36,3 +36,6 @@ Cheat Engine table for **DepraviA-SARIEL 2.5B**.
   仅建议离线单机、个人存档使用，使用前请备份存档。
 - Scripts require Cheat Engine to allow Lua / Auto Assembler execution.  
   脚本功能需要 Cheat Engine 允许运行 Lua / Auto Assembler 脚本。
+最后，感谢哈基米。
+
+  
