@@ -7,14 +7,17 @@ Cheat Engine table for **DepraviA-SARIEL 2.5B**.
 
 ## Features / 功能
 
-- **HP & Score Lock** / HP 锁定与分数锁定
-- **Current HP (HP=1)**&#8203; / HP 当前值（HP=1）
-- **Current Attack Power** / 当前攻击力
+- **HP & Score Lock** / HP锁定与分数锁定
+- **Current HP (HP=1)**&#8203; / HP当前值（HP=1） 和HP锁定搭配使用。
+- **Current Attack Power** / 当前攻击力  显示当前攻击力数值，无法直接修改，请使用常驻双倍攻击力或常驻 耻辱之印 状态
 - **Permanent Double Attack** (Hook `DepraviA-SARIEL.exe+4A5D`) / 常驻双倍攻击力（Hook `DepraviA-SARIEL.exe+4A5D`）
-- **Permanent HP=1 State** (Disguise HP=1 check, Hook `+421AC`) / 常驻 HP=1 状态（伪装 HP=1 判断，Hook `+421AC`）
-- **Freeze Hit Counter** / 锁定被击数
-- **Unlock Stamp Equipment Cap** (Default: 8) / 解锁印章装备上限（默认 8）
-- **Per-Stage Hit Counters** / 各关卡被击数：2F Right (二层右)、2F Left Side (二层左侧)、Upper-Left Cooking Factory (左上烹饪工厂)、Lower-Right Ice Pit (右下冰培)、Lower Left (左下)、Upper-Right Control Factory (右上控制工厂)、2F Central Punishment Factory (二层中惩罚工厂)
+- **Permanent HP=1 State** (Disguise HP=1 check, Hook `+421AC`) / 常驻 HP=1 状态（伪装 HP=1 判断，Hook `+421AC`）实为常驻耻辱之印状态，忘记改了。
+- **Freeze Hit Counter** / 锁定被击数 7张地图的被击中次数为0
+- **Unlock Stamp Equipment Cap** (Default: 8) / 解锁印章装备上限（默认 20） 可以直接装备所有的印章
+
+- **Per-Stage Hit Counters** / 各关卡被击数：2F Right (二层右)、2F Left Side (二层左侧)、Upper-Left Cooking Factory (左上烹饪工厂)、Lower-Right Ice Pit (右下冰培)、Lower Left (左下)、Upper-Right Control Factory (右上控制工厂)、2F Central Punishment Factory (二层中惩罚工厂)     调试时作为计数使用，可以无视。
+- <img width="677" height="140" alt="image" src="https://github.com/user-attachments/assets/1a22d2ac-c959-4731-ade0-34222d3e5f9a" />
+
 
 ## Usage / 使用方法
 
