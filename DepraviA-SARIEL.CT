@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="53">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>2</ID>
+      <Description>"锁血和分数点"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+aobscanregion(SUBHOOK, DepraviA-SARIEL.exe, DepraviA-SARIEL.exe+0F5000, 29 41 08 5E 8B E5 5D C3)
+alloc(newmem, 256)
+
+label(return_expr)
+label(newmem_const)
+label(restore_edx)
+label(do_sub)
+label(return_const)
+
+newmem:
+  pop esi
+  mov esp, ebp
+  jmp return_expr
+
+newmem_const:
+  push edx
+  mov edx, "DepraviA-SARIEL.exe"+A4608
+  mov edx, [edx]
+  test edx, edx
+  je restore_edx
+  mov edx, [edx]
+  test edx, edx
+  je restore_edx
+  mov edx, [edx+268]
+  test edx, edx
+  je restore_edx
+  add edx, 2D0
+  cmp eax, edx
+  pop edx
+  jne do_sub
+  pop esi
+  pop ebp
+  jmp return_const
+
+restore_edx:
+  pop edx
+do_sub:
+  sub [eax+08], esi
+  pop esi
+  pop ebp
+  jmp return_const
+
+SUBHOOK:
+  jmp newmem
+  nop
+return_expr:
+
+"DepraviA-SARIEL.exe"+4304D:
+  jmp newmem_const
+return_const:
+
+registersymbol(SUBHOOK)
+
+[DISABLE]
+SUBHOOK:
+  db 29 41 08 5E 8B E5
+"DepraviA-SARIEL.exe"+4304D:
+  db 29 70 08 5E 5D
+unregistersymbol(SUBHOOK)
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6</ID>
+      <Description>"HP当前值(HP=1)"</Description>
+      <ShowAsSigned>0</ShowAsSigned>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>2D8</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"当前攻击力"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>318</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"常驻双倍攻击力 (Hook DepraviA-SARIEL.exe+4A5D)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+alloc(newmem, 128)
+label(skip_double)
+label(return)
+
+newmem:
+  push edx
+  mov edx, "DepraviA-SARIEL.exe"+A4608
+  mov edx, [edx]
+  test edx, edx
+  je skip_double
+  mov edx, [edx]
+  test edx, edx
+  je skip_double
+  mov edx, [edx+268]
+  test edx, edx
+  je skip_double
+  add edx, 310
+  cmp esi, edx
+  jne skip_double
+  shl eax, 1
+skip_double:
+  pop edx
+  mov [esi+08], eax
+  pop esi
+  pop ebp
+  jmp return
+
+"DepraviA-SARIEL.exe"+4A5D:
+  jmp newmem
+return:
+
+[DISABLE]
+"DepraviA-SARIEL.exe"+4A5D:
+  db 89 46 08 5E 5D
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>13</ID>
+      <Description>"常驻 HP=1 状态 (伪装 HP==1 判断 · Hook +421AC)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+alloc(newmem, 256)
+label(eq_restore)
+label(eq_normal)
+label(return_eq)
+label(newmem_gt)
+label(gt_restore)
+label(gt_normal)
+label(return_gt)
+
+newmem:
+  cmp esi, 1
+  jne eq_normal
+  push eax
+  mov eax, "DepraviA-SARIEL.exe"+A4608
+  mov eax, [eax]
+  test eax, eax
+  je eq_restore
+  mov eax, [eax]
+  test eax, eax
+  je eq_restore
+  mov eax, [eax+268]
+  test eax, eax
+  je eq_restore
+  add eax, 2D0
+  cmp edx, eax
+  pop eax
+  jne eq_normal
+  pop esi
+  mov al, 1
+  jmp return_eq
+
+eq_restore:
+  pop eax
+eq_normal:
+  cmp [edx+08], esi
+  pop esi
+  sete al
+  jmp return_eq
+
+newmem_gt:
+  cmp esi, 1
+  jne gt_normal
+  push eax
+  mov eax, "DepraviA-SARIEL.exe"+A4608
+  mov eax, [eax]
+  test eax, eax
+  je gt_restore
+  mov eax, [eax]
+  test eax, eax
+  je gt_restore
+  mov eax, [eax+268]
+  test eax, eax
+  je gt_restore
+  add eax, 2D0
+  cmp edx, eax
+  pop eax
+  jne gt_normal
+  pop esi
+  xor al, al
+  jmp return_gt
+
+gt_restore:
+  pop eax
+gt_normal:
+  cmp [edx+08], esi
+  pop esi
+  setg al
+  jmp return_gt
+
+"DepraviA-SARIEL.exe"+421AC:
+  jmp newmem
+  nop 2
+return_eq:
+
+"DepraviA-SARIEL.exe"+42506:
+  jmp newmem_gt
+  nop 2
+return_gt:
+
+[DISABLE]
+"DepraviA-SARIEL.exe"+421AC:
+  db 39 72 08 5E 0F 94 C0
+"DepraviA-SARIEL.exe"+42506:
+  db 39 72 08 5E 0F 9F C0
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>14</ID>
+      <Description>"锁定被击数 "</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+alloc(newmem, 256)
+label(skip_add)
+label(restore_edx)
+label(do_add)
+label(return)
+
+newmem:
+  push edx
+  mov edx, "DepraviA-SARIEL.exe"+A4608
+  mov edx, [edx]
+  test edx, edx
+  je restore_edx
+  mov edx, [edx]
+  test edx, edx
+  je restore_edx
+  mov edx, [edx+268]
+  test edx, edx
+  je restore_edx
+  add edx, D10
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  add edx, 50
+  cmp eax, edx
+  je skip_add
+  pop edx
+  jmp do_add
+
+skip_add:
+  pop edx
+  pop esi
+  pop ebp
+  jmp return
+
+restore_edx:
+  pop edx
+do_add:
+  add [eax+08], esi
+  pop esi
+  pop ebp
+  jmp return
+
+"DepraviA-SARIEL.exe"+42E69:
+  jmp newmem
+return:
+
+[DISABLE]
+"DepraviA-SARIEL.exe"+42E69:
+  db 01 70 08 5E 5D
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>15</ID>
+      <Description>"印章装备上限 (同HP基址 3层 · 默认8)"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>5E8</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>16</ID>
+      <Description>"二层右"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>EF8</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>18</ID>
+      <Description>"二层左侧"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>EA8</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>20</ID>
+      <Description>"左上烹饪工厂"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>E08</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>23</ID>
+      <Description>"右下水培"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>D18</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>9</ID>
+      <Description>"左下"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>DB8</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>25</ID>
+      <Description>"右上控制工厂被击数"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>D68</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>26</ID>
+      <Description>"二层中惩罚工厂"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>"DepraviA-SARIEL.exe"+A4608</Address>
+      <Offsets>
+        <Offset>E58</Offset>
+        <Offset>268</Offset>
+        <Offset>0</Offset>
+      </Offsets>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
